@@ -138,3 +138,29 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
   }
   .cart-page-summary { width: 100%; max-width: none; margin: 0; }
 }
+
+.catalog-tools .search-box {
+  flex: 1;
+  min-width: 0;
+  max-width: 520px;
+  min-height: 46px;
+  padding-inline: 12px;
+  background: #171a16;
+  border: 1px solid #49483f;
+}
+.catalog-tools .search-box:focus-within {
+  border-color: #bca16b;
+}
+.catalog-tools .search-box input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+  color-scheme: dark;
+}
+.catalog-tools .search-box input::placeholder { color: #b3b0a5; }
+.catalog-tools .catalog-count { color: #b3b0a5; font-size: 12px; }
+@media (max-width: 480px) {
+  .catalog-tools { flex-direction: column; align-items: stretch; }
+  .catalog-tools .catalog-count { align-self: flex-end; }
+}

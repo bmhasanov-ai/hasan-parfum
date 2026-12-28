@@ -200,13 +200,31 @@
     if (!grid) return;
     var search = document.getElementById('perfume-search');
     var count = document.querySelector('[data-catalog-count]');
+    function normalizeSearch(value) {
+      return value.toLowerCase().replace(/ё/g, 'е')
+        .normalize('NFD').replace(/([a-z])\p{M}+/gu, '$1')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+    var searchIndex = menu.products.map(function (product) {
+      return {
+        product: product,
+        text: normalizeSearch([
+          product.name, product.reference, product.top, product.heart,
+          product.base, product.family, product.short
+        ].join(' '))
+      };
+    });
     function draw() {
-      var query = (search ? search.value : '').trim().toLowerCase();
-      var results = menu.products.filter(function (product) {
-        return [product.name, product.reference, product.family, product.short].join(' ').toLowerCase().indexOf(query) !== -1;
-      });
-      if (count) count.textContent = results.length + (results.length === 1 ? ' аромат' : ' ароматов');
-      if (!results.length) { grid.innerHTML = '<p class="no-results">По этому запросу ароматов не найдено.</p>'; return; }
+      var query = normalizeSearch(search ? search.value : '');
+      var terms = query ? query.split(' ') : [];
+      var results = searchIndex.filter(function (entry) {
+        return terms.every(function (term) { return entry.text.includes(term); });
+      }).map(function (entry) { return entry.product; });
+      if (count) count.textContent = 'Найдено: ' + results.length;
+      if (!results.length) {
+        grid.innerHTML = '<p class="no-results">Ничего не найдено. Попробуйте другое название или ноту.</p>';
+        return;
+      }
       grid.innerHTML = results.map(function (product, index) {
         return '<article class="product-card" data-card-id="' + escapeHtml(product.id) + '"><a class="product-visual" style="' + imageStyle(product) + '" href="' + aromaUrl(product) + '" aria-label="Флакон и ноты аромата ' + escapeHtml(product.name) + '"><span class="visual-caption">HASAN PARFUM</span></a><div class="product-content"><p class="product-number">' + String(menu.products.indexOf(product) + 1).padStart(2, '0') + ' · ' + escapeHtml(product.family) + '</p><h3 class="product-title"><a href="' + aromaUrl(product) + '">' + escapeHtml(product.name) + '</a></h3><p class="product-reference">Аромат-ориентир: ' + escapeHtml(product.reference) + '</p><p class="product-description">' + escapeHtml(product.short) + '</p><span class="volume-label">Объём</span>' + volumeChoices(0) + '<div class="product-action-row"><strong class="product-price" data-card-price>Выберите мл</strong><button class="choose-button" type="button" data-product-id="' + escapeHtml(product.id) + '" aria-disabled="true">Выбрать</button><span class="volume-warning" role="alert" hidden>Выберите объём</span></div><div class="card-selected" data-card-selected="' + escapeHtml(product.id) + '" hidden></div></div></article>';
       }).join('');

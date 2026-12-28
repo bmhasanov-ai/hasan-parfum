@@ -50,8 +50,15 @@
         <div><p class="eyebrow">КОЛЛЕКЦИЯ HASAN PARFUM</p><h2>Собрать <em>заказ</em></h2></div>
         <p>20 ароматов-ориентиров. Сначала выберите объём — затем добавьте аромат в корзину.</p>
       </div>
-      <div class="catalog-tools"><label class="search-box"><span class="sr-only">Поиск по ароматам</span><span aria-hidden="true">⌕</span><input type="search" id="perfume-search" placeholder="Найти аромат"></label><span class="catalog-count" data-catalog-count>20 ароматов</span></div>
-      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="catalog-tools" role="search" aria-label="Поиск по каталогу">
+        <label class="search-box" for="perfume-search">
+          <span class="sr-only">Поиск по названию, нотам или аромату-ориентиру</span>
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="perfume-search" placeholder="Название, нота или ориентир" autocomplete="off" aria-controls="product-grid">
+        </label>
+        <span class="catalog-count" data-catalog-count role="status">Найдено: 20</span>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
     </section>
 <section class="about-teaser section-wrap">
       <div class="about-photo"><img src="assets/flacons/IMG_20251121_140001.jpg" alt="Флакон Hasan Parfum крупным планом" loading="lazy"></div>
