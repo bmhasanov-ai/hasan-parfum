@@ -237,7 +237,19 @@
       renderCardSelections();
       observeReveals(grid.querySelectorAll('.product-card'));
     }
-    if (search) search.addEventListener('input', draw);
+    if (search) {
+      search.addEventListener('input', draw);
+      var headerSearch = document.querySelector('.header-search');
+      if (headerSearch) {
+        headerSearch.addEventListener('click', function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          search.focus({ preventScroll: true });
+        });
+      }
+      if (window.location.hash === '#perfume-search') {
+        search.focus({ preventScroll: true });
+      }
+    }
     draw();
   }
   renderCatalog();
