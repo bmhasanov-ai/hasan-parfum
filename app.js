@@ -239,9 +239,9 @@
     }
     if (search) {
       search.addEventListener('input', draw);
-      var titleSearch = document.querySelector('.title-search');
-      if (titleSearch) {
-        titleSearch.addEventListener('click', function (event) {
+      var navSearch = document.querySelector('.nav-search');
+      if (navSearch) {
+        navSearch.addEventListener('click', function (event) {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           search.focus({ preventScroll: true });
         });
@@ -260,11 +260,11 @@
     var id = new URLSearchParams(window.location.search).get('id');
     var product = productById[id];
     if (!product) {
-      host.innerHTML = '<div class="detail-copy"><p class="eyebrow">АРОМАТ НЕ НАЙДЕН</p><h1>Вернитесь<br><em>к коллекции</em></h1><a class="title-search" href="index.html#perfume-search">Поиск по каталогу <span aria-hidden="true">→</span></a></div>';
+      host.innerHTML = '<div class="detail-copy"><p class="eyebrow">АРОМАТ НЕ НАЙДЕН</p><h1>Вернитесь<br><em>к коллекции</em></h1><a class="button button-gold" href="index.html#catalog">К ароматам <span>↗</span></a></div>';
       return;
     }
     document.title = product.name + ' — Hasan Parfum';
-    host.innerHTML = '<div class="detail-image" role="img" aria-label="Флакон Hasan Parfum с нотами аромата ' + escapeHtml(product.name) + '" style="' + imageStyle(product) + '"></div><div class="detail-copy"><p class="detail-number">АРОМАТ ' + String(menu.products.indexOf(product) + 1).padStart(2, '0') + ' · ' + escapeHtml(product.family) + '</p><h1>' + escapeHtml(product.name) + '</h1><p class="detail-reference">Ориентир: ' + escapeHtml(product.reference) + '</p><p class="detail-summary">' + escapeHtml(product.short) + '</p><a class="title-search" href="index.html#perfume-search">Поиск по каталогу <span aria-hidden="true">→</span></a><div class="note-blocks"><div class="note-block"><span>Верхние ноты</span><p>' + escapeHtml(product.top) + '</p></div><div class="note-block"><span>Ноты сердца</span><p>' + escapeHtml(product.heart) + '</p></div><div class="note-block"><span>Базовые ноты</span><p>' + escapeHtml(product.base) + '</p></div></div><div class="detail-advice"><div><span>Кому подходит</span><strong>' + escapeHtml(product.suits) + '</strong></div><div><span>Когда носить</span><strong>' + escapeHtml(product.season) + '</strong></div></div><a class="source-link" href="' + escapeHtml(product.source) + '" target="_blank" rel="noopener">Свериться с описанием на Randewoo ↗</a><div class="detail-buy"><span class="volume-label">Выберите объём</span>' + volumeChoices(0) + '<div class="product-action-row"><strong class="detail-buy-price" data-detail-price>Выберите мл</strong><button class="choose-button" type="button" data-product-id="' + escapeHtml(product.id) + '" aria-disabled="true">Выбрать</button><span class="volume-warning" role="alert" hidden>Выберите объём</span></div></div><p class="fine-print">Подсказки по нотам и сезону помогут сориентироваться; восприятие аромата индивидуально.</p></div>';
+    host.innerHTML = '<div class="detail-image" role="img" aria-label="Флакон Hasan Parfum с нотами аромата ' + escapeHtml(product.name) + '" style="' + imageStyle(product) + '"></div><div class="detail-copy"><p class="detail-number">АРОМАТ ' + String(menu.products.indexOf(product) + 1).padStart(2, '0') + ' · ' + escapeHtml(product.family) + '</p><h1>' + escapeHtml(product.name) + '</h1><p class="detail-reference">Ориентир: ' + escapeHtml(product.reference) + '</p><p class="detail-summary">' + escapeHtml(product.short) + '</p><div class="note-blocks"><div class="note-block"><span>Верхние ноты</span><p>' + escapeHtml(product.top) + '</p></div><div class="note-block"><span>Ноты сердца</span><p>' + escapeHtml(product.heart) + '</p></div><div class="note-block"><span>Базовые ноты</span><p>' + escapeHtml(product.base) + '</p></div></div><div class="detail-advice"><div><span>Кому подходит</span><strong>' + escapeHtml(product.suits) + '</strong></div><div><span>Когда носить</span><strong>' + escapeHtml(product.season) + '</strong></div></div><a class="source-link" href="' + escapeHtml(product.source) + '" target="_blank" rel="noopener">Свериться с описанием на Randewoo ↗</a><div class="detail-buy"><span class="volume-label">Выберите объём</span>' + volumeChoices(0) + '<div class="product-action-row"><strong class="detail-buy-price" data-detail-price>Выберите мл</strong><button class="choose-button" type="button" data-product-id="' + escapeHtml(product.id) + '" aria-disabled="true">Выбрать</button><span class="volume-warning" role="alert" hidden>Выберите объём</span></div></div><p class="fine-print">Подсказки по нотам и сезону помогут сориентироваться; восприятие аромата индивидуально.</p></div>';
     bindVolumePicker(host, host.querySelector('[data-detail-price]'), host.querySelector('.choose-button'));
     observeReveals(host.querySelectorAll('.detail-image, .detail-copy'));
   }

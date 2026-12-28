@@ -164,19 +164,3 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
   .catalog-tools { flex-direction: column; align-items: stretch; }
   .catalog-tools .catalog-count { align-self: flex-end; }
 }
-
-.title-search {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: #d4bd81;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.title-search:hover,
-.title-search:focus-visible { color: #f0dfb9; }
-.hero-copy .title-search { margin-top: 10px; }
-.detail-copy .title-search { margin-bottom: 12px; }
