@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f26">
+  <meta name="description" content="Hasan Parfum — ароматы на каждый день и в подарок. Подберите аромат и соберите заказ в Казани.">
+  <title>Hasan Parfum — аромат, который близок</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Открыть меню</span></button>
+      <a class="header-wordmark" href="index.html" aria-label="Hasan Parfum — на главную">HASAN PARFUM</a>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+      <a href="#catalog">КОЛЛЕКЦИЯ</a><a href="quiz.html">ПОДБОР АРОМАТА</a><a href="about.html">О НАС</a><a href="delivery.html">ДОСТАВКА</a><a href="faq.html">ВОПРОСЫ</a><a href="contacts.html">КОНТАКТЫ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-brand-image"><img src="assets/logo-hasan-parfum.jpg" alt="Логотип Hasan Parfum"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">HASAN PARFUM · КАЗАНЬ</p>
+        <h1>Найдите аромат,<br><em>который близок вам</em></h1>
+        <p class="lead">Выберите настроение, познакомьтесь с нотами и соберите свой заказ.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#catalog">Собрать заказ <span aria-hidden="true">↗</span></a><a class="text-link" href="quiz.html">Подобрать аромат для него <span aria-hidden="true">→</span></a></div>
+        <div class="hero-meta"><span>Казань</span><span>Ежедневно, 9:00–21:00</span></div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">ЛИСТАЙТЕ НИЖЕ <span>↓</span></div>
+    </section>
+
+    <section class="gift-section" aria-labelledby="gift-title">
+      <div class="gift-photo" role="img" aria-label="Флакон духов в открытой лакированной подарочной коробке"></div>
+      <div class="gift-copy">
+        <p class="eyebrow eyebrow-light">ПОДАРОК С ХАРАКТЕРОМ</p>
+        <h2 id="gift-title">Духи в подарок<br><em>мужчине</em></h2>
+        <p>Свежий, древесный или выразительный — подберите настроение и выберите аромат из коллекции.</p>
+        <a class="button button-outline" href="quiz.html">Подобрать аромат для него <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="gift-caption">HASAN PARFUM <span>КАЗАНЬ</span></div>
+    </section>
+
+    <section class="catalog-section section-wrap" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">КОЛЛЕКЦИЯ HASAN PARFUM</p><h2>Собрать <em>заказ</em></h2></div>
+        <p>20 ароматов-ориентиров. Сначала выберите объём — затем добавьте аромат в корзину.</p>
+      </div>
+      <div class="catalog-tools"><label class="search-box"><span class="sr-only">Поиск по ароматам</span><span aria-hidden="true">⌕</span><input type="search" id="perfume-search" placeholder="Найти аромат"></label><span class="catalog-count" data-catalog-count>20 ароматов</span></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+<section class="about-teaser section-wrap">
+      <div class="about-photo"><img src="assets/flacons/IMG_20251121_140001.jpg" alt="Флакон Hasan Parfum крупным планом" loading="lazy"></div>
+      <div class="about-teaser-copy"><p class="eyebrow">О НАС</p><h2>Аромат — это<br><em>личная история</em></h2><p>Hasan Parfum — пространство, где можно спокойно выбрать аромат под себя или в подарок. Знакомьтесь с коллекцией, сравнивайте характеры и начинайте с подходящего объёма.</p><a class="text-link" href="about.html">Подробнее о нас <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="advantages section-wrap"><div class="section-heading"><div><p class="eyebrow">ПОЧЕМУ HASAN PARFUM</p><h2>Выбирать <em>приятно</em></h2></div></div><div class="advantage-grid"><article><span>01</span><h3>Подбор без спешки</h3><p>Короткий опрос помогает сузить выбор и найти направление.</p></article><article><span>02</span><h3>Удобный объём</h3><p>Начните с небольшого формата или выберите тот, который подходит вам.</p></article><article><span>03</span><h3>Понятная коллекция</h3><p>У каждого аромата есть описание, ноты и подсказки по сезону.</p></article></div></section>
+
+    <section class="contact-strip"><div class="section-wrap contact-strip-inner"><div><p class="eyebrow eyebrow-light">БУДЕМ РАДЫ ВАС ВИДЕТЬ</p><h2>Hasan Parfum<br><em>в Казани</em></h2></div><div class="contact-facts"><p><span>Адрес</span>Парижской Коммуны, 17</p><p><span>Часы работы</span>Ежедневно, 9:00–21:00</p><a class="button button-outline" href="contacts.html">Как нас найти <span>↗</span></a></div></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="index.html">HASAN <span>PARFUM</span></a><p>Аромат, который близок.</p><div class="footer-links"><a href="about.html">О нас</a><a href="delivery.html">Доставка и самовывоз</a><a href="faq.html">Часто задаваемые вопросы</a><a href="contacts.html">Контакты</a></div><small>© Hasan Parfum · Казань</small></footer>
+<div class="cart-dock" aria-label="Корзина">
+  <div class="cart-dock-summary"><span data-cart-dock-count>0 позиций</span><strong data-cart-dock-total>0 ₽</strong></div>
+  <a class="cart-dock-link" href="cart.html" aria-label="Открыть корзину"><svg class="cart-dock-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 8h16l-1.4 12H5.4L4 8Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9V6a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5"/></svg><span class="cart-dock-mobile-label">Корзина</span><span class="cart-dock-badge" data-cart-count>0</span></a>
+</div>
+</body>
+</html>

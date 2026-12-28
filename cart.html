@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111310">
+  <title>Корзина — Hasan Parfum</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="menu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="cart">
+  <header class="site-header">
+    <div class="header-primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span><span class="sr-only">Открыть меню</span></button>
+      <a class="header-wordmark" href="index.html" aria-label="Hasan Parfum — на главную">HASAN PARFUM</a>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Основное меню">
+      <a href="index.html#catalog">КОЛЛЕКЦИЯ</a><a href="quiz.html">ПОДБОР АРОМАТА</a><a href="about.html">О НАС</a><a href="delivery.html">ДОСТАВКА</a><a href="faq.html">ВОПРОСЫ</a><a href="contacts.html">КОНТАКТЫ</a>
+    </nav>
+  </header>
+  <main class="cart-page-main section-wrap">
+    <a class="back-link" href="index.html#catalog">← Вернуться к ароматам</a>
+    <section class="cart-page-heading"><p class="eyebrow">ВАШ ВЫБОР</p><h1>Корзина <em>заказа</em></h1><p class="lead">Проверьте выбранные ароматы и объёмы. Количество можно изменить здесь.</p></section>
+    <section class="cart-page-empty" data-cart-page-empty hidden><h2>Пока ничего нет</h2><p>Добавьте ароматы из коллекции — здесь появится ваш список.</p><a class="button button-gold" href="index.html#catalog">Выбрать ароматы <span>↗</span></a></section>
+    <section class="cart-page-content" data-cart-page-content hidden>
+      <div class="cart-page-lines" data-cart-page-lines></div>
+      <div class="cart-page-summary">
+        <button class="cart-clear" type="button" data-clear-cart>Очистить корзину</button>
+        <div class="cart-page-total"><span>Итого</span><strong data-cart-total>0 ₽</strong></div>
+        <form class="checkout-form" id="checkout-form">
+          <label class="checkout-field"><span>Ваше имя <i>*</i></span><input name="customerName" type="text" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+          <label class="checkout-field"><span>Получение заказа</span><select name="fulfillment" id="fulfillment"><option value="pickup">Самовывоз</option><option value="delivery">Доставка</option></select></label>
+          <label class="checkout-field" id="delivery-address-field" hidden><span>Адрес доставки <i>*</i></span><textarea name="address" id="delivery-address" rows="2" maxlength="300" placeholder="Улица, дом, квартира"></textarea></label>
+          <label class="checkout-field"><span>Комментарий</span><textarea name="comment" rows="3" maxlength="500" placeholder="Пожелания к заказу"></textarea></label>
+          <button class="button button-gold button-full" type="submit" data-order-button>Заказать <span aria-hidden="true">↗</span></button>
+          <button class="button button-outline button-full copy-order-button" type="button" data-copy-order>Скопировать заказ</button>
+          <p class="cart-hint" data-copy-status aria-live="polite">После открытия Telegram нажмите «Отправить».</p>
+        </form>
+        <a class="cart-continue" href="contacts.html">Контакты и адрес →</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">HASAN <span>PARFUM</span></a><p>Аромат, который близок.</p><div class="footer-links"><a href="delivery.html">Доставка и самовывоз</a><a href="faq.html">Часто задаваемые вопросы</a><a href="contacts.html">Контакты</a></div><small>© Hasan Parfum · Казань</small></footer>
+  <div class="cart-dock" aria-label="Корзина"><div class="cart-dock-summary"><span data-cart-dock-count>0 позиций</span><strong data-cart-dock-total>0 ₽</strong></div><a class="cart-dock-link" href="cart.html" aria-label="Открыть корзину"><svg class="cart-dock-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 8h16l-1.4 12H5.4L4 8Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9V6a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5"/></svg><span class="cart-dock-mobile-label">Корзина</span><span class="cart-dock-badge" data-cart-count>0</span></a></div>
+</body>
+</html>
